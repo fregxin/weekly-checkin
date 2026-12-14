@@ -1,4 +1,4 @@
-const CACHE_NAME = 'weekly-checkin-v2';
+const CACHE_NAME = 'weekly-checkin-v3';
 const ASSETS = [
   './',
   './index.html',
