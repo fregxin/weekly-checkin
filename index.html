@@ -1002,10 +1002,10 @@
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-top: 1px solid var(--border);
-      padding: 8px 10px calc(10px + var(--safe-bottom));
+      padding: 8px 6px calc(10px + var(--safe-bottom));
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
       z-index: 50;
     }
 
@@ -1433,6 +1433,313 @@
       font-size: 12px;
       flex-shrink: 0;
     }
+
+    /* Courses (行测课表) View */
+    .course-hero {
+      background: linear-gradient(135deg, #1E3A5F 0%, #152943 100%);
+      color: #fff;
+      border: none;
+    }
+
+    [data-theme="dark"] .course-hero {
+      background: linear-gradient(135deg, #1A3352 0%, #102033 100%);
+    }
+
+    .course-hero-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .course-hero-title {
+      font-size: 17px;
+      font-weight: 750;
+    }
+
+    .course-hero-pct {
+      font-size: 22px;
+      font-weight: 800;
+      color: #93C5FD;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .course-hero-bar {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .course-hero-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: #93C5FD;
+      transition: width 0.35s ease;
+    }
+
+    .course-hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+
+    .course-hero-stat {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 8px 6px;
+    }
+
+    .course-hero-stat strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 750;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .course-hero-stat span {
+      font-size: 11px;
+      opacity: 0.82;
+    }
+
+    .cat-chips-wrap {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      scrollbar-width: none;
+    }
+
+    .cat-chips-wrap::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 650;
+      white-space: nowrap;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+
+    .cat-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .cat-chip-count {
+      font-size: 11px;
+      opacity: 0.82;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .course-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .filter-pills {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .filter-pill {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: var(--primary-light);
+      color: var(--primary-strong);
+    }
+
+    .course-cat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .course-cat-head {
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-soft);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .course-cat-title-wrap {
+      min-width: 0;
+    }
+
+    .course-cat-name {
+      font-size: 15px;
+      font-weight: 750;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .course-cat-meta {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .course-cat-progress {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .course-cat-ratio {
+      font-size: 13.5px;
+      font-weight: 750;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .course-cat-dur {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .lesson-list {
+      padding: 6px 12px 10px;
+    }
+
+    .lesson-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 4px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+
+    .lesson-row:last-child {
+      border-bottom: none;
+    }
+
+    .lesson-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      color: transparent;
+      transition: all 0.18s ease;
+    }
+
+    .lesson-row.done .lesson-check {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .lesson-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .lesson-top {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .lesson-title {
+      font-size: 14px;
+      font-weight: 650;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .lesson-row.done .lesson-title {
+      color: var(--text-secondary);
+      text-decoration: line-through;
+      text-decoration-color: color-mix(in srgb, var(--primary) 50%, transparent);
+    }
+
+    .lesson-dur-pill {
+      font-size: 11px;
+      font-weight: 650;
+      color: #1D4ED8;
+      background: #EFF6FF;
+      border: 1px solid #DBEAFE;
+      padding: 1px 7px;
+      border-radius: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    [data-theme="dark"] .lesson-dur-pill {
+      color: #93C5FD;
+      background: rgba(59, 130, 246, 0.16);
+      border-color: rgba(59, 130, 246, 0.3);
+    }
+
+    .lesson-sub {
+      margin-top: 4px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .lesson-add-bar {
+      display: flex;
+      gap: 6px;
+      padding: 10px 12px 12px;
+      border-top: 1px dashed var(--border);
+      background: var(--surface-soft);
+    }
+
+    .lesson-add-bar .text-input {
+      padding: 7px 10px;
+      font-size: 13px;
+      border-radius: 10px;
+    }
   </style>
 </head>
 <body>
@@ -1513,7 +1820,47 @@
         </div>
       </section>
 
-      <!-- VIEW 2: 专注计时器 -->
+      <!-- VIEW 2: 行测视频课程打卡 -->
+      <section class="view" id="view-courses">
+        <div class="card course-hero">
+          <div class="course-hero-top">
+            <span class="course-hero-title">行测视频课表打卡</span>
+            <span class="course-hero-pct" id="courseTotalPct">0%</span>
+          </div>
+          <div class="course-hero-bar">
+            <div class="course-hero-bar-fill" id="courseTotalBar" style="width: 0%;"></div>
+          </div>
+          <div class="course-hero-stats">
+            <div class="course-hero-stat">
+              <strong id="courseDoneLessons">0/0 节</strong>
+              <span>已看节数</span>
+            </div>
+            <div class="course-hero-stat">
+              <strong id="courseDoneHours">0h</strong>
+              <span>已看时长</span>
+            </div>
+            <div class="course-hero-stat">
+              <strong id="courseRemainHours">0h</strong>
+              <span>剩余时长</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cat-chips-wrap" id="courseCategoryChips"></div>
+
+        <div class="course-toolbar">
+          <div class="filter-pills" id="courseFilterPills">
+            <button class="filter-pill active" data-filter="all" type="button">全部</button>
+            <button class="filter-pill" data-filter="todo" type="button">未看</button>
+            <button class="filter-pill" data-filter="done" type="button">已看</button>
+          </div>
+          <span class="section-hint" id="courseFilterSummary">点击节次打卡记时</span>
+        </div>
+
+        <div id="courseListContainer"></div>
+      </section>
+
+      <!-- VIEW 3: 专注计时器 -->
       <section class="view" id="view-focus">
         <div class="card">
           <div class="segmented" role="tablist" aria-label="计时模式">
@@ -1672,7 +2019,14 @@
           <path d="M9 11l3 3L22 4"></path>
           <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
         </svg>
-        <span>今日打卡</span>
+        <span>今日</span>
+      </button>
+      <button class="nav-tab" data-tab="courses" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="23 7 16 12 23 17 23 7"></polygon>
+          <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+        </svg>
+        <span>行测</span>
       </button>
       <button class="nav-tab" data-tab="focus" type="button">
         <span class="nav-running-dot" id="focusNavDot"></span>
@@ -1691,7 +2045,7 @@
           <line x1="8" y1="2" x2="8" y2="6"></line>
           <line x1="3" y1="10" x2="21" y2="10"></line>
         </svg>
-        <span>周记汇总</span>
+        <span>周记</span>
       </button>
       <button class="nav-tab" data-tab="settings" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1760,6 +2114,52 @@
     </div>
   </div>
 
+  <!-- Course Lesson Detail Modal -->
+  <div class="modal-backdrop" id="courseModal">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="courseModalTitle">
+      <div class="sheet-handle"></div>
+      <h3 class="sheet-title" id="courseModalTitle">课时详情</h3>
+      <div class="sheet-sub" id="courseModalSub">修改时长、完成时间或记录听课笔记</div>
+
+      <div class="field-group">
+        <label class="field-label" for="courseLessonTitleInput">课时名称</label>
+        <input class="text-input" id="courseLessonTitleInput" type="text" maxlength="50" style="width: 100%;" />
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+        <div class="field-group">
+          <label class="field-label" for="courseLessonDurTextInput">时长显示（如 1h40min）</label>
+          <input class="text-input" id="courseLessonDurTextInput" type="text" maxlength="24" style="width: 100%;" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="courseLessonMinsInput">折算分钟数</label>
+          <input class="text-input" id="courseLessonMinsInput" type="number" min="0" max="600" style="width: 100%;" />
+        </div>
+      </div>
+
+      <div id="courseDoneFields" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+        <div class="field-group">
+          <label class="field-label" for="courseDoneDateInput">完成日期</label>
+          <input class="text-input" id="courseDoneDateInput" type="date" style="width: 100%;" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="courseDoneTimeInput">完成时间</label>
+          <input class="text-input" id="courseDoneTimeInput" type="time" style="width: 100%;" />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="courseLessonNoteInput">听课笔记 / 错题备注（选填）</label>
+        <input class="text-input" id="courseLessonNoteInput" type="text" placeholder="例如：二刷重点 / 倍速1.5x看完 / 错题3道" maxlength="80" style="width: 100%;" />
+      </div>
+
+      <div class="sheet-actions">
+        <button class="btn-block danger" id="courseModalLeftBtn" type="button">取消打卡</button>
+        <button class="btn-block primary" id="courseModalSaveBtn" type="button">保存修改</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast -->
   <div class="toast" id="toast"></div>
 
@@ -1775,6 +2175,123 @@
         { id: 't4', title: '英语口语练习', tag: '英语' },
         { id: 't5', title: '简历投递', tag: '求职' }
       ];
+
+      function buildDefaultCourses() {
+        return [
+          {
+            id: 'cat_sl',
+            name: '数量关系',
+            teacher: '王炎 · 30节（网盘）',
+            lessons: [
+              { id: 'sl_1a', title: '第一讲·正课（和差倍比）', durText: '1h27min', mins: 87 },
+              { id: 'sl_1b', title: '第一讲·实战（和差倍比）', durText: '1h11min', mins: 71 },
+              { id: 'sl_2a', title: '第二讲·正课（和差倍比）', durText: '1h06min', mins: 66 },
+              { id: 'sl_2b', title: '第二讲·实战（和差倍比）', durText: '1h05min', mins: 65 },
+              { id: 'sl_3a', title: '第三讲·正课（和差倍比）', durText: '1h30min', mins: 90 },
+              { id: 'sl_3b', title: '第三讲·实战（和差倍比）', durText: '1h12min', mins: 72 },
+              { id: 'sl_4a', title: '第四讲·正课（等差数列）', durText: '1h23min', mins: 83 },
+              { id: 'sl_4b', title: '第四讲·实战（等差数列）', durText: '1h05min', mins: 65 },
+              { id: 'sl_5a', title: '第五讲·正课（工程问题）', durText: '1h36min', mins: 96 },
+              { id: 'sl_5b', title: '第五讲·实战（工程问题）', durText: '1h06min', mins: 66 },
+              { id: 'sl_6a', title: '第六讲·正课（行程问题）', durText: '1h06min', mins: 66 },
+              { id: 'sl_6b', title: '第六讲·实战（行程问题）', durText: '1h13min', mins: 73 },
+              { id: 'sl_7a', title: '第七讲·正课（行程问题）', durText: '1h15min', mins: 75 },
+              { id: 'sl_7b', title: '第七讲·实战（行程问题）', durText: '50min', mins: 50 },
+              { id: 'sl_8a', title: '第八讲·正课（利润）', durText: '1h11min', mins: 71 },
+              { id: 'sl_8b', title: '第八讲·实战（利润）', durText: '48min', mins: 48 },
+              { id: 'sl_9a', title: '第九讲·正课（容斥）', durText: '1h07min', mins: 67 },
+              { id: 'sl_9b', title: '第九讲·实战（容斥）', durText: '37min', mins: 37 },
+              { id: 'sl_10a', title: '第十讲·正课（排列组合）', durText: '2h07min', mins: 127 },
+              { id: 'sl_10b', title: '第十讲·实战（排列组合）', durText: '49min', mins: 49 },
+              { id: 'sl_11a', title: '第十一讲·正课（排列组合）', durText: '1h34min', mins: 94 },
+              { id: 'sl_11b', title: '第十一讲·实战（排列组合）', durText: '1h01min', mins: 61 },
+              { id: 'sl_12a', title: '第十二讲·正课（概率）', durText: '1h19min', mins: 79 },
+              { id: 'sl_12b', title: '第十二讲·实战（概率）', durText: '45min', mins: 45 },
+              { id: 'sl_13a', title: '第十三讲·正课（概率）', durText: '58min', mins: 58 },
+              { id: 'sl_13b', title: '第十三讲·实战（概率）', durText: '28min', mins: 28 },
+              { id: 'sl_14a', title: '第十四讲·正课（几何）', durText: '1h17min', mins: 77 },
+              { id: 'sl_14b', title: '第十四讲·实战（几何）', durText: '45min', mins: 45 },
+              { id: 'sl_15a', title: '第十五讲·正课（几何）', durText: '1h27min', mins: 87 },
+              { id: 'sl_15b', title: '第十五讲·实战（几何）', durText: '53min', mins: 53 }
+            ]
+          },
+          {
+            id: 'cat_yy',
+            name: '言语理解',
+            teacher: '张弓 · 12节（网盘）',
+            lessons: [
+              { id: 'yy_1', title: '第一讲', durText: '1h40min', mins: 100 },
+              { id: 'yy_2', title: '第二讲', durText: '1h54min+33min', mins: 147 },
+              { id: 'yy_3', title: '第三讲', durText: '1h53min+29min', mins: 142 },
+              { id: 'yy_4', title: '第四讲', durText: '1h53min+36min', mins: 149 },
+              { id: 'yy_5', title: '第五讲', durText: '2h04min+29min', mins: 153 },
+              { id: 'yy_6', title: '第六讲', durText: '1h54min+', mins: 114 },
+              { id: 'yy_7', title: '第七讲', durText: '1h48min', mins: 108 },
+              { id: 'yy_8', title: '第八讲', durText: '2h03min', mins: 123 },
+              { id: 'yy_9', title: '第九讲', durText: '2h04min', mins: 124 },
+              { id: 'yy_10', title: '第十讲', durText: '1h50min', mins: 110 },
+              { id: 'yy_11', title: '第十一讲', durText: '1h48min', mins: 108 },
+              { id: 'yy_12', title: '第十二讲', durText: '1h57min', mins: 117 }
+            ]
+          },
+          {
+            id: 'cat_tt',
+            name: '图推',
+            teacher: '判推-图推 · 15节+2答疑（30h网盘）',
+            lessons: [
+              { id: 'tt_1', title: '线', durText: '3h', mins: 180 },
+              { id: 'tt_2', title: '面点', durText: '3h', mins: 180 },
+              { id: 'tt_3', title: '元素', durText: '3h', mins: 180 },
+              { id: 'tt_4', title: '第一节', durText: '1h40min', mins: 100 },
+              { id: 'tt_5', title: '第二节', durText: '1h33min', mins: 93 },
+              { id: 'tt_6', title: '第三节', durText: '1h40min', mins: 100 },
+              { id: 'tt_7', title: '答疑课（一）', durText: '1h', mins: 60 },
+              { id: 'tt_8', title: '第四节', durText: '1h40min', mins: 100 },
+              { id: 'tt_9', title: '第五节', durText: '1h40min', mins: 100 },
+              { id: 'tt_10', title: '第六节', durText: '1h40min', mins: 100 },
+              { id: 'tt_11', title: '第七节', durText: '1h30min', mins: 90 },
+              { id: 'tt_12', title: '第八节', durText: '1h40min', mins: 100 },
+              { id: 'tt_13', title: '第九节', durText: '1h30min', mins: 90 },
+              { id: 'tt_14', title: '第十节', durText: '1h43min', mins: 103 },
+              { id: 'tt_15', title: '第十一节', durText: '1h38min', mins: 98 },
+              { id: 'tt_16', title: '第十二节', durText: '1h38min', mins: 98 },
+              { id: 'tt_17', title: '答疑课（二）', durText: '1h', mins: 60 }
+            ]
+          },
+          {
+            id: 'cat_lj',
+            name: '逻辑推理',
+            teacher: '花生 · 逻辑（网盘）',
+            lessons: [
+              { id: 'lj_1', title: '归因论证', durText: '3h30min', mins: 210 },
+              { id: 'lj_2', title: '第二讲', durText: '3h30min', mins: 210 },
+              { id: 'lj_3', title: '第三讲', durText: '3h03min', mins: 183 },
+              { id: 'lj_4', title: '第四讲', durText: '3h30min', mins: 210 },
+              { id: 'lj_5', title: '第五讲', durText: '3h21min', mins: 201 },
+              { id: 'lj_6', title: '第六讲', durText: '3h34min', mins: 214 }
+            ]
+          },
+          {
+            id: 'cat_sz',
+            name: '数字推理',
+            teacher: '花生 · 数字（网盘）',
+            lessons: [
+              { id: 'sz_1', title: '数字推理第一讲', durText: '3h', mins: 180 },
+              { id: 'sz_2', title: '数字推理第二讲', durText: '3h12min', mins: 192 },
+              { id: 'sz_3', title: '数字推理-刷题', durText: '3h41min', mins: 221 }
+            ]
+          },
+          {
+            id: 'cat_dy',
+            name: '定义类比',
+            teacher: '聂佳（B站）· 可自由添加具体节数与时长',
+            lessons: [
+              { id: 'dy_1', title: '定义判断（聂佳·B站）', durText: '待填时长', mins: 0 },
+              { id: 'dy_2', title: '类比推理（聂佳·B站）', durText: '待填时长', mins: 0 }
+            ]
+          }
+        ];
+      }
 
       const WEEKDAY_NAMES = ['一', '二', '三', '四', '五', '六', '日'];
       const WEEKDAY_FULL = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
@@ -1839,6 +2356,7 @@
               return {
                 tasks: parsed.tasks,
                 records: parsed.records || {},
+                courses: Array.isArray(parsed.courses) && parsed.courses.length > 0 ? parsed.courses : buildDefaultCourses(),
                 theme: parsed.theme === 'dark' ? 'dark' : 'light'
               };
             }
@@ -1849,6 +2367,7 @@
         return {
           tasks: DEFAULT_TASKS.map(t => ({ ...t })),
           records: {},
+          courses: buildDefaultCourses(),
           theme: 'light'
         };
       }
@@ -1858,6 +2377,9 @@
       let activeTab = 'today';
       let editingTaskId = null;
       let toastTimer = null;
+      let selectedCourseCat = 'all';
+      let courseFilterMode = 'all';
+      let editingCourseRef = null;
 
       function saveState() {
         try {
@@ -2466,6 +2988,27 @@
         if (!hasAny) {
           lines.push('（本周暂无打卡记录）');
         }
+
+        // Weekly completed Xingce video lessons
+        const weekKeySet = new Set(weekKeys);
+        const weekLessons = [];
+        (state.courses || []).forEach(cat => {
+          (cat.lessons || []).forEach(ls => {
+            if (ls.done && ls.doneDate && weekKeySet.has(ls.doneDate)) {
+              weekLessons.push({ catName: cat.name, ...ls });
+            }
+          });
+        });
+        if (weekLessons.length > 0) {
+          const totalCourseMins = weekLessons.reduce((a, b) => a + (Number(b.mins) || 0), 0);
+          lines.push('');
+          lines.push(`【本周行测视频课表完成：${weekLessons.length} 节 · ${formatDurationShort(totalCourseMins)}】`);
+          weekLessons
+            .sort((a, b) => (a.doneDate + (a.doneTime || '')).localeCompare(b.doneDate + (b.doneTime || '')))
+            .forEach(ls => {
+              lines.push(`  - [${ls.doneDate.slice(5)} ${ls.doneTime || ''}] ${ls.catName} · ${ls.title}（${ls.durText || formatDurationShort(ls.mins || 0)}）`);
+            });
+        }
         return lines.join('\n');
       }
 
@@ -2756,9 +3299,269 @@
         showToast(alsoCheckIn ? `已记录专注并完成「${p.taskTitle}」打卡` : `已保存 ${formatDurationShort(p.minutes)} 专注记录`);
       }
 
+      function formatHoursOneDec(mins) {
+        const m = Math.max(0, Number(mins) || 0);
+        if (m === 0) return '0h';
+        if (m < 60) return `${m}min`;
+        return `${(m / 60).toFixed(1)}h`;
+      }
+
+      function parseDurationMinutes(text) {
+        if (!text) return 0;
+        const s = String(text).trim().toLowerCase();
+        if (/^\d+$/.test(s)) return parseInt(s, 10);
+        let total = 0;
+        const hMatches = s.matchAll(/(\d+(?:\.\d+)?)\s*(?:h|小时)/g);
+        for (const m of hMatches) total += Math.round(parseFloat(m[1]) * 60);
+        const mMatches = s.matchAll(/(\d+)\s*(?:min|m|分)/g);
+        for (const m of mMatches) total += parseInt(m[1], 10);
+        return total;
+      }
+
+      function renderCoursesView() {
+        const courses = state.courses || [];
+        let totalLessons = 0;
+        let doneLessons = 0;
+        let totalMins = 0;
+        let doneMins = 0;
+
+        courses.forEach(cat => {
+          (cat.lessons || []).forEach(ls => {
+            totalLessons++;
+            const m = Number(ls.mins) || 0;
+            totalMins += m;
+            if (ls.done) {
+              doneLessons++;
+              doneMins += m;
+            }
+          });
+        });
+
+        const pct = totalLessons === 0 ? 0 : Math.round((doneLessons / totalLessons) * 100);
+        document.getElementById('courseTotalPct').textContent = `${pct}%`;
+        document.getElementById('courseTotalBar').style.width = `${pct}%`;
+        document.getElementById('courseDoneLessons').textContent = `${doneLessons}/${totalLessons} 节`;
+        document.getElementById('courseDoneHours').textContent = formatHoursOneDec(doneMins);
+        document.getElementById('courseRemainHours').textContent = formatHoursOneDec(Math.max(0, totalMins - doneMins));
+
+        // Category Chips
+        const chipsWrap = document.getElementById('courseCategoryChips');
+        const allChipHtml = `<button type="button" class="cat-chip ${selectedCourseCat === 'all' ? 'active' : ''}" data-cat="all">全部 <span class="cat-chip-count">${doneLessons}/${totalLessons}</span></button>`;
+        const catChipsHtml = courses.map(cat => {
+          const t = (cat.lessons || []).length;
+          const d = (cat.lessons || []).filter(ls => ls.done).length;
+          return `<button type="button" class="cat-chip ${selectedCourseCat === cat.id ? 'active' : ''}" data-cat="${escapeHtml(cat.id)}">${escapeHtml(cat.name)} <span class="cat-chip-count">${d}/${t}</span></button>`;
+        }).join('');
+        chipsWrap.innerHTML = allChipHtml + catChipsHtml;
+        chipsWrap.querySelectorAll('.cat-chip').forEach(btn => {
+          btn.addEventListener('click', () => {
+            selectedCourseCat = btn.getAttribute('data-cat');
+            renderCoursesView();
+          });
+        });
+
+        // Filter pills active state
+        document.querySelectorAll('#courseFilterPills .filter-pill').forEach(pill => {
+          pill.classList.toggle('active', pill.getAttribute('data-filter') === courseFilterMode);
+        });
+
+        // Render Category Cards
+        const container = document.getElementById('courseListContainer');
+        const visibleCats = selectedCourseCat === 'all'
+          ? courses
+          : courses.filter(c => c.id === selectedCourseCat);
+
+        container.innerHTML = '';
+        let shownLessonCount = 0;
+
+        visibleCats.forEach(cat => {
+          const allLs = cat.lessons || [];
+          const catDone = allLs.filter(ls => ls.done).length;
+          const catTotalMins = allLs.reduce((a, b) => a + (Number(b.mins) || 0), 0);
+          const catDoneMins = allLs.filter(ls => ls.done).reduce((a, b) => a + (Number(b.mins) || 0), 0);
+
+          const filteredLs = allLs.filter(ls => {
+            if (courseFilterMode === 'todo') return !ls.done;
+            if (courseFilterMode === 'done') return !!ls.done;
+            return true;
+          });
+          shownLessonCount += filteredLs.length;
+
+          const card = document.createElement('div');
+          card.className = 'course-cat-card';
+
+          const lessonsHtml = filteredLs.length === 0
+            ? `<div class="empty-state" style="padding: 16px 8px;">${courseFilterMode === 'todo' ? '🎉 本类视频已全部看完！' : '暂无符合条件的课时'}</div>`
+            : filteredLs.map(ls => `
+                <div class="lesson-row ${ls.done ? 'done' : ''}" data-cat-id="${escapeHtml(cat.id)}" data-lesson-id="${escapeHtml(ls.id)}">
+                  <div class="lesson-check" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                  </div>
+                  <div class="lesson-body">
+                    <div class="lesson-top">
+                      <span class="lesson-title">${escapeHtml(ls.title)}</span>
+                      ${ls.durText ? `<span class="lesson-dur-pill">${escapeHtml(ls.durText)}</span>` : ''}
+                    </div>
+                    <div class="lesson-sub">
+                      ${ls.done
+                        ? `<span class="time-badge">✓ ${escapeHtml((ls.doneDate || '').slice(5))} ${escapeHtml(ls.doneTime || '')}</span>`
+                        : '<span>未观看 · 点击打卡记录完成时间</span>'
+                      }
+                      ${ls.note ? `<span class="note-preview">笔记：${escapeHtml(ls.note)}</span>` : ''}
+                    </div>
+                  </div>
+                  <button class="task-edit-btn" data-edit-lesson="1" type="button" title="编辑课时">编辑</button>
+                </div>
+              `).join('');
+
+          card.innerHTML = `
+            <div class="course-cat-head">
+              <div class="course-cat-title-wrap">
+                <div class="course-cat-name">${escapeHtml(cat.name)}</div>
+                <div class="course-cat-meta">${escapeHtml(cat.teacher || '')}</div>
+              </div>
+              <div class="course-cat-progress">
+                <div class="course-cat-ratio">${catDone}/${allLs.length} 节</div>
+                <div class="course-cat-dur">${formatHoursOneDec(catDoneMins)} / ${formatHoursOneDec(catTotalMins)}</div>
+              </div>
+            </div>
+            <div class="lesson-list">${lessonsHtml}</div>
+            <div class="lesson-add-bar">
+              <input class="text-input" data-add-title type="text" placeholder="添加${escapeHtml(cat.name)}新节次…" maxlength="40" />
+              <input class="text-input" data-add-dur type="text" placeholder="如 1h30min" maxlength="16" style="max-width: 96px;" />
+              <button class="pill-btn primary" data-add-btn type="button" style="border-radius: 10px; padding: 0 12px; font-size: 12.5px;">添加</button>
+            </div>
+          `;
+
+          card.querySelectorAll('.lesson-row').forEach(row => {
+            row.addEventListener('click', (e) => {
+              const cid = row.getAttribute('data-cat-id');
+              const lid = row.getAttribute('data-lesson-id');
+              if (e.target.closest('[data-edit-lesson]')) {
+                e.stopPropagation();
+                openCourseModal(cid, lid);
+                return;
+              }
+              toggleCourseLesson(cid, lid);
+            });
+          });
+
+          const addBtn = card.querySelector('[data-add-btn]');
+          addBtn.addEventListener('click', () => {
+            const titleEl = card.querySelector('[data-add-title]');
+            const durEl = card.querySelector('[data-add-dur]');
+            const title = titleEl.value.trim();
+            const durText = durEl.value.trim();
+            if (!title) {
+              showToast('请输入新节次名称');
+              return;
+            }
+            const mins = parseDurationMinutes(durText);
+            cat.lessons.push({
+              id: 'ls_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+              title,
+              durText: durText || (mins > 0 ? formatDurationShort(mins) : '待填时长'),
+              mins,
+              custom: true
+            });
+            saveState();
+            renderCoursesView();
+            showToast(`已添加到「${cat.name}」`);
+          });
+
+          container.appendChild(card);
+        });
+
+        document.getElementById('courseFilterSummary').textContent = `当前显示 ${shownLessonCount} 节`;
+      }
+
+      function findCourseLesson(catId, lessonId) {
+        const cat = (state.courses || []).find(c => c.id === catId);
+        if (!cat) return null;
+        const lesson = (cat.lessons || []).find(l => l.id === lessonId);
+        if (!lesson) return null;
+        return { cat, lesson };
+      }
+
+      function toggleCourseLesson(catId, lessonId) {
+        const found = findCourseLesson(catId, lessonId);
+        if (!found) return;
+        const { cat, lesson } = found;
+        if (lesson.done) {
+          openCourseModal(catId, lessonId);
+          return;
+        }
+        const now = formatNowTime();
+        const todayKey = toDateKey(new Date());
+        lesson.done = true;
+        lesson.doneDate = todayKey;
+        lesson.doneTime = now.hhmm;
+
+        // Also sync with today's daily task t3 ("行测视频观看") if it exists and isn't checked yet
+        const todayRec = getDayRecord(todayKey);
+        const xingceTask = state.tasks.find(t => t.id === 't3' || t.title.includes('行测'));
+        let syncedDaily = false;
+        if (xingceTask && !todayRec.checks[xingceTask.id]?.done) {
+          todayRec.checks[xingceTask.id] = {
+            done: true,
+            completedAt: now.iso,
+            timeText: now.hhmm,
+            exactTime: now.hhmmss,
+            note: `${cat.name}·${lesson.title}`
+          };
+          syncedDaily = true;
+        }
+
+        saveState();
+        renderAll();
+        showToast(syncedDaily
+          ? `已打卡「${cat.name}·${lesson.title}」并同步今日行测打卡`
+          : `已打卡「${cat.name}·${lesson.title}」· ${now.hhmm}`);
+      }
+
+      function openCourseModal(catId, lessonId) {
+        const found = findCourseLesson(catId, lessonId);
+        if (!found) return;
+        const { cat, lesson } = found;
+        editingCourseRef = { catId, lessonId };
+
+        document.getElementById('courseModalTitle').textContent = `${cat.name} · 课时编辑`;
+        document.getElementById('courseModalSub').textContent = lesson.done
+          ? `已完成于 ${lesson.doneDate || ''} ${lesson.doneTime || ''}`
+          : '未观看 · 可修改课时名称、时长或备注';
+        document.getElementById('courseLessonTitleInput').value = lesson.title || '';
+        document.getElementById('courseLessonDurTextInput').value = lesson.durText || '';
+        document.getElementById('courseLessonMinsInput').value = String(Number(lesson.mins) || 0);
+        document.getElementById('courseLessonNoteInput').value = lesson.note || '';
+
+        const doneFields = document.getElementById('courseDoneFields');
+        const leftBtn = document.getElementById('courseModalLeftBtn');
+        if (lesson.done) {
+          doneFields.style.display = 'grid';
+          document.getElementById('courseDoneDateInput').value = lesson.doneDate || toDateKey(new Date());
+          document.getElementById('courseDoneTimeInput').value = lesson.doneTime || formatNowTime().hhmm;
+          leftBtn.textContent = '取消打卡';
+          leftBtn.style.display = 'inline-flex';
+        } else {
+          doneFields.style.display = 'none';
+          leftBtn.textContent = '删除此节';
+          leftBtn.style.display = 'inline-flex';
+        }
+
+        document.getElementById('courseModal').classList.add('open');
+      }
+
+      function closeCourseModal() {
+        editingCourseRef = null;
+        document.getElementById('courseModal').classList.remove('open');
+      }
+
       function renderAll() {
         applyTheme();
         renderTodayView();
+        renderCoursesView();
         renderFocusView();
         renderWeeklyView();
         renderSettingsView();
@@ -2957,6 +3760,7 @@
             state = {
               tasks: parsed.tasks,
               records: parsed.records,
+              courses: Array.isArray(parsed.courses) && parsed.courses.length > 0 ? parsed.courses : state.courses,
               theme: parsed.theme === 'dark' ? 'dark' : 'light'
             };
             saveState();
@@ -2976,6 +3780,71 @@
         saveState();
         renderAll();
         showToast('已清空全部打卡记录');
+      });
+
+      // Courses View Filter & Modal Events
+      document.querySelectorAll('#courseFilterPills .filter-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          courseFilterMode = pill.getAttribute('data-filter');
+          renderCoursesView();
+        });
+      });
+
+      document.getElementById('courseModal').addEventListener('click', (e) => {
+        if (e.target.id === 'courseModal') closeCourseModal();
+      });
+
+      document.getElementById('courseLessonDurTextInput').addEventListener('input', (e) => {
+        const parsed = parseDurationMinutes(e.target.value);
+        if (parsed > 0) {
+          document.getElementById('courseLessonMinsInput').value = String(parsed);
+        }
+      });
+
+      document.getElementById('courseModalSaveBtn').addEventListener('click', () => {
+        if (!editingCourseRef) return;
+        const found = findCourseLesson(editingCourseRef.catId, editingCourseRef.lessonId);
+        if (!found) return;
+        const { lesson } = found;
+        const nextTitle = document.getElementById('courseLessonTitleInput').value.trim();
+        if (nextTitle) lesson.title = nextTitle;
+        lesson.durText = document.getElementById('courseLessonDurTextInput').value.trim();
+        const minsVal = parseInt(document.getElementById('courseLessonMinsInput').value, 10);
+        lesson.mins = isNaN(minsVal) ? 0 : Math.max(0, minsVal);
+        lesson.note = document.getElementById('courseLessonNoteInput').value.trim();
+        if (lesson.done) {
+          const d = document.getElementById('courseDoneDateInput').value;
+          const t = document.getElementById('courseDoneTimeInput').value;
+          if (d) lesson.doneDate = d;
+          if (t) lesson.doneTime = t;
+        }
+        saveState();
+        closeCourseModal();
+        renderAll();
+        showToast('课时信息已更新');
+      });
+
+      document.getElementById('courseModalLeftBtn').addEventListener('click', () => {
+        if (!editingCourseRef) return;
+        const found = findCourseLesson(editingCourseRef.catId, editingCourseRef.lessonId);
+        if (!found) return;
+        const { cat, lesson } = found;
+        if (lesson.done) {
+          lesson.done = false;
+          delete lesson.doneDate;
+          delete lesson.doneTime;
+          saveState();
+          closeCourseModal();
+          renderAll();
+          showToast('已取消该节打卡');
+        } else {
+          if (!confirm(`确定删除课时「${lesson.title}」吗？`)) return;
+          cat.lessons = cat.lessons.filter(l => l.id !== lesson.id);
+          saveState();
+          closeCourseModal();
+          renderAll();
+          showToast('已删除课时');
+        }
       });
 
       // Focus Timer Events
