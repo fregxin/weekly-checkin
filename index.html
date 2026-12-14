@@ -630,7 +630,7 @@
     /* Weekly Summary View */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 10px;
       margin-bottom: 14px;
     }
@@ -1002,10 +1002,10 @@
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-top: 1px solid var(--border);
-      padding: 8px 16px calc(10px + var(--safe-bottom));
+      padding: 8px 10px calc(10px + var(--safe-bottom));
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
       z-index: 50;
     }
 
@@ -1030,6 +1030,29 @@
       font-size: 11.5px;
       font-weight: 600;
       transition: color 0.15s ease, background 0.15s ease;
+      position: relative;
+    }
+
+    .nav-running-dot {
+      position: absolute;
+      top: 5px;
+      right: 22%;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: none;
+      box-shadow: 0 0 0 2px var(--surface);
+      animation: pulseDot 1.4s ease-in-out infinite;
+    }
+
+    .nav-running-dot.active {
+      display: block;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.3); opacity: 0.65; }
     }
 
     .nav-tab.active {
@@ -1160,6 +1183,256 @@
       line-height: 1.5;
       resize: none;
     }
+
+    /* Focus Timer View */
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      font-weight: 650;
+      padding: 8px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .focus-select {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      outline: none;
+      appearance: auto;
+    }
+
+    .focus-select:focus {
+      border-color: var(--primary);
+    }
+
+    .timer-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 0 10px;
+    }
+
+    .timer-ring-box {
+      position: relative;
+      width: 224px;
+      height: 224px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .timer-ring-box svg {
+      position: absolute;
+      inset: 0;
+      width: 224px;
+      height: 224px;
+      transform: rotate(-90deg);
+    }
+
+    .timer-track {
+      fill: none;
+      stroke: var(--border);
+      stroke-width: 10;
+    }
+
+    .timer-arc {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 10;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.35s linear;
+    }
+
+    .timer-center {
+      text-align: center;
+      z-index: 1;
+      padding: 0 18px;
+    }
+
+    .timer-status-pill {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--primary-strong);
+      background: var(--primary-light);
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .timer-digits {
+      font-size: 44px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      color: var(--text);
+    }
+
+    .timer-task-caption {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      max-width: 168px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin: 14px 0 16px;
+    }
+
+    .preset-chip {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .preset-chip.active {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary-strong);
+    }
+
+    .preset-chip:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .timer-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .timer-controls .span-2 {
+      grid-column: span 2;
+    }
+
+    .focus-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-weight: 650;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .task-side-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      flex-shrink: 0;
+      align-self: center;
+    }
+
+    .task-focus-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--primary);
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+
+    .task-focus-btn:active {
+      transform: scale(0.94);
+    }
+
+    .focus-session-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .focus-session-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-soft);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+
+    .focus-session-left {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .focus-session-title {
+      font-weight: 650;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .focus-session-time {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .focus-session-dur {
+      font-weight: 750;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
   </style>
 </head>
 <body>
@@ -1240,7 +1513,69 @@
         </div>
       </section>
 
-      <!-- VIEW 2: 周记汇总 -->
+      <!-- VIEW 2: 专注计时器 -->
+      <section class="view" id="view-focus">
+        <div class="card">
+          <div class="segmented" role="tablist" aria-label="计时模式">
+            <button class="seg-btn active" id="modeCountdownBtn" type="button">番茄倒计时</button>
+            <button class="seg-btn" id="modeStopwatchBtn" type="button">自由正计时</button>
+          </div>
+
+          <div class="field-group" style="margin-bottom: 6px;">
+            <label class="field-label" for="focusTaskSelect">当前专注事项</label>
+            <select class="focus-select" id="focusTaskSelect"></select>
+          </div>
+
+          <div class="timer-stage">
+            <div class="timer-ring-box">
+              <svg viewBox="0 0 224 224">
+                <circle class="timer-track" cx="112" cy="112" r="98"></circle>
+                <circle class="timer-arc" id="focusRingArc" cx="112" cy="112" r="98" stroke-dasharray="615.75" stroke-dashoffset="0"></circle>
+              </svg>
+              <div class="timer-center">
+                <span class="timer-status-pill" id="focusStatusPill">准备就绪</span>
+                <div class="timer-digits" id="focusTimerDigits">25:00</div>
+                <div class="timer-task-caption" id="focusTaskCaption">大论文第三章实证推进</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="preset-row" id="focusPresetRow">
+            <button class="preset-chip" data-mins="15" type="button">15分钟</button>
+            <button class="preset-chip active" data-mins="25" type="button">25分钟</button>
+            <button class="preset-chip" data-mins="45" type="button">45分钟</button>
+            <button class="preset-chip" data-mins="60" type="button">60分钟</button>
+            <button class="preset-chip" id="customPresetBtn" type="button">自定义</button>
+          </div>
+
+          <div class="timer-controls">
+            <button class="btn-block primary span-2" id="focusStartPauseBtn" type="button">开始专注</button>
+            <button class="btn-block" id="focusResetBtn" type="button">重置</button>
+            <button class="btn-block" id="focusFinishEarlyBtn" type="button">完成并记录</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-value" id="todayFocusTotal">0分钟</div>
+            <div class="kpi-label">今日累计专注</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value" id="todayFocusCount">0次</div>
+            <div class="kpi-label">今日专注次数</div>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <div class="section-title">今日专注记录</div>
+          <div class="section-hint">锁屏后切回自动校时</div>
+        </div>
+        <div class="card" id="todayFocusListCard">
+          <div class="empty-state">今天还没有专注记录，点击上方「开始专注」吧</div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: 周记汇总 -->
       <section class="view" id="view-weekly">
         <div class="card">
           <div class="week-nav" style="margin-bottom: 0;">
@@ -1264,6 +1599,10 @@
           <div class="kpi-card">
             <div class="kpi-value" id="kpiFullDays">0天</div>
             <div class="kpi-label">本周全勤</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value" id="kpiFocusMinutes">0分钟</div>
+            <div class="kpi-label">本周专注时长</div>
           </div>
         </div>
 
@@ -1335,6 +1674,16 @@
         </svg>
         <span>今日打卡</span>
       </button>
+      <button class="nav-tab" data-tab="focus" type="button">
+        <span class="nav-running-dot" id="focusNavDot"></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="13" r="8"></circle>
+          <path d="M12 9v4l2.5 1.5"></path>
+          <path d="M9 2h6"></path>
+          <path d="M12 2v3"></path>
+        </svg>
+        <span>专注</span>
+      </button>
       <button class="nav-tab" data-tab="weekly" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
@@ -1392,12 +1741,32 @@
     </div>
   </div>
 
+  <!-- Focus Finish Bottom Sheet -->
+  <div class="modal-backdrop" id="focusFinishModal">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="focusFinishTitle">
+      <div class="sheet-handle"></div>
+      <h3 class="sheet-title" id="focusFinishTitle">本次专注已完成！</h3>
+      <div class="sheet-sub" id="focusFinishSub">专注时长 25 分钟</div>
+
+      <div class="field-group">
+        <label class="field-label" for="focusFinishNoteInput">本次推进备注（选填）</label>
+        <input class="text-input" id="focusFinishNoteInput" type="text" placeholder="例如：写完第三章基准回归分析 / 刷完一套资料分析" maxlength="80" style="width: 100%;" />
+      </div>
+
+      <div class="sheet-actions" id="focusFinishActions">
+        <button class="btn-block" id="focusSaveOnlyBtn" type="button">仅记录专注</button>
+        <button class="btn-block primary" id="focusSaveAndCheckBtn" type="button">记录并打卡</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast -->
   <div class="toast" id="toast"></div>
 
   <script>
     (function () {
       const STORAGE_KEY = 'weekly_checkin_app_v1';
+      const TIMER_STORAGE_KEY = 'weekly_checkin_timer_v1';
 
       const DEFAULT_TASKS = [
         { id: 't1', title: '大论文第三章实证推进', tag: '论文' },
@@ -1500,16 +1869,136 @@
 
       function getDayRecord(dateKey) {
         if (!state.records[dateKey]) {
-          state.records[dateKey] = { checks: {}, journal: '' };
+          state.records[dateKey] = { checks: {}, journal: '', focusSessions: [] };
         }
         if (!state.records[dateKey].checks) {
           state.records[dateKey].checks = {};
+        }
+        if (!Array.isArray(state.records[dateKey].focusSessions)) {
+          state.records[dateKey].focusSessions = [];
         }
         return state.records[dateKey];
       }
 
       function getReadOnlyRecord(dateKey) {
-        return state.records[dateKey] || { checks: {}, journal: '' };
+        const rec = state.records[dateKey];
+        if (!rec) return { checks: {}, journal: '', focusSessions: [] };
+        return {
+          checks: rec.checks || {},
+          journal: rec.journal || '',
+          focusSessions: Array.isArray(rec.focusSessions) ? rec.focusSessions : []
+        };
+      }
+
+      function formatDurationShort(mins) {
+        const m = Math.max(0, Math.round(mins));
+        if (m < 60) return `${m}分钟`;
+        const h = Math.floor(m / 60);
+        const rem = m % 60;
+        return rem === 0 ? `${h}小时` : `${h}小时${rem}分`;
+      }
+
+      function formatClock(totalSeconds) {
+        const s = Math.max(0, Math.floor(totalSeconds));
+        const hrs = Math.floor(s / 3600);
+        const mins = Math.floor((s % 3600) / 60);
+        const secs = s % 60;
+        if (hrs > 0) {
+          return `${pad2(hrs)}:${pad2(mins)}:${pad2(secs)}`;
+        }
+        return `${pad2(mins)}:${pad2(secs)}`;
+      }
+
+      // Focus Timer State & Helpers
+      function loadTimerState() {
+        try {
+          const raw = localStorage.getItem(TIMER_STORAGE_KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            if (p && (p.mode === 'countdown' || p.mode === 'stopwatch')) {
+              return {
+                mode: p.mode,
+                targetMinutes: Number(p.targetMinutes) > 0 ? Number(p.targetMinutes) : 25,
+                taskId: typeof p.taskId === 'string' ? p.taskId : (state.tasks[0]?.id || ''),
+                status: ['idle', 'running', 'paused'].includes(p.status) ? p.status : 'idle',
+                startedAt: p.startedAt || null,
+                accumulatedMs: Number(p.accumulatedMs) || 0,
+                sessionStartTime: p.sessionStartTime || null
+              };
+            }
+          }
+        } catch (e) {}
+        return {
+          mode: 'countdown',
+          targetMinutes: 25,
+          taskId: state.tasks[0]?.id || '',
+          status: 'idle',
+          startedAt: null,
+          accumulatedMs: 0,
+          sessionStartTime: null
+        };
+      }
+
+      let timer = loadTimerState();
+      let timerInterval = null;
+      let pendingFocusCompletion = null;
+      let audioCtx = null;
+
+      function saveTimerState() {
+        try {
+          localStorage.setItem(TIMER_STORAGE_KEY, JSON.stringify(timer));
+        } catch (e) {}
+      }
+
+      function unlockAudio() {
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+        } catch (e) {}
+      }
+
+      function playFocusChime() {
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const now = audioCtx.currentTime;
+          [523.25, 659.25, 783.99].forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.22);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.22);
+            gain.gain.exponentialRampToValueAtTime(0.18, now + idx * 0.22 + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.22 + 0.45);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.22);
+            osc.stop(now + idx * 0.22 + 0.5);
+          });
+        } catch (e) {}
+      }
+
+      function getTimerElapsedMs() {
+        if (timer.status === 'running' && timer.startedAt) {
+          return timer.accumulatedMs + Math.max(0, Date.now() - timer.startedAt);
+        }
+        return timer.accumulatedMs;
+      }
+
+      function getFocusTaskTitle(taskId) {
+        if (!taskId) return '自由专注';
+        const found = state.tasks.find(t => t.id === taskId);
+        return found ? found.title : '自由专注';
+      }
+
+      function sumTaskFocusMinutes(record, taskId) {
+        return (record.focusSessions || [])
+          .filter(s => s.taskId === taskId)
+          .reduce((acc, s) => acc + (Number(s.minutes) || 0), 0);
       }
 
       // Toast
@@ -1653,6 +2142,7 @@
 
             const timeDisplay = isDone ? (chk.timeText || '--:--') : '';
             const noteDisplay = isDone && chk.note ? chk.note : '';
+            const taskFocusMins = sumTaskFocusMinutes(record, task.id);
 
             item.innerHTML = `
               <div class="check-circle" aria-hidden="true">
@@ -1671,16 +2161,25 @@
                     ? `<span class="time-badge">✓ 完成于 ${escapeHtml(timeDisplay)}</span>`
                     : '<span>未打卡 · 点击立即记录完成时间</span>'
                   }
+                  ${taskFocusMins > 0 ? `<span class="focus-badge">⏱ 专注 ${formatDurationShort(taskFocusMins)}</span>` : ''}
                   ${noteDisplay ? `<span class="note-preview">备注：${escapeHtml(noteDisplay)}</span>` : ''}
                 </div>
               </div>
-              ${isDone
-                ? `<button class="task-edit-btn" type="button" title="修改时间或备注" aria-label="修改时间或备注">编辑</button>`
-                : ''
-              }
+              <div class="task-side-actions">
+                <button class="task-focus-btn" type="button" title="开始专注计时" aria-label="开始专注计时">专注</button>
+                ${isDone
+                  ? `<button class="task-edit-btn" type="button" title="修改时间或备注" aria-label="修改时间或备注">编辑</button>`
+                  : ''
+                }
+              </div>
             `;
 
             item.addEventListener('click', (e) => {
+              if (e.target.closest('.task-focus-btn')) {
+                e.stopPropagation();
+                openFocusForTask(task.id);
+                return;
+              }
               if (e.target.closest('.task-edit-btn')) {
                 e.stopPropagation();
                 openDetailModal(task.id);
@@ -1785,18 +2284,21 @@
         const possibleTotal = taskCount * 7;
         let doneTotal = 0;
         let fullDays = 0;
+        let weeklyFocusMins = 0;
 
         weekKeys.forEach(key => {
           const rec = getReadOnlyRecord(key);
           const dayDone = state.tasks.filter(t => rec.checks[t.id]?.done).length;
           doneTotal += dayDone;
           if (taskCount > 0 && dayDone === taskCount) fullDays++;
+          weeklyFocusMins += (rec.focusSessions || []).reduce((acc, s) => acc + (Number(s.minutes) || 0), 0);
         });
 
         const rate = possibleTotal === 0 ? 0 : Math.round((doneTotal / possibleTotal) * 100);
         document.getElementById('kpiTotalChecks').textContent = `${doneTotal}/${possibleTotal}`;
         document.getElementById('kpiRate').textContent = `${rate}%`;
         document.getElementById('kpiFullDays').textContent = `${fullDays}天`;
+        document.getElementById('kpiFocusMinutes').textContent = formatDurationShort(weeklyFocusMins);
 
         // Matrix Table
         const table = document.getElementById('weeklyMatrixTable');
@@ -1913,19 +2415,21 @@
         const possibleTotal = taskCount * 7;
         let doneTotal = 0;
         let fullDays = 0;
+        let weeklyFocusMins = 0;
 
         weekKeys.forEach(k => {
           const rec = getReadOnlyRecord(k);
           const n = state.tasks.filter(t => rec.checks[t.id]?.done).length;
           doneTotal += n;
           if (taskCount > 0 && n === taskCount) fullDays++;
+          weeklyFocusMins += (rec.focusSessions || []).reduce((acc, s) => acc + (Number(s.minutes) || 0), 0);
         });
 
         const rate = possibleTotal === 0 ? 0 : Math.round((doneTotal / possibleTotal) * 100);
         const lines = [];
         lines.push(`【每日必做 · 周记汇总】`);
         lines.push(`周期：${monday.getFullYear()}年${formatMonthDay(monday)} - ${formatMonthDay(sunday)}`);
-        lines.push(`总完成：${doneTotal}/${possibleTotal}（${rate}%）｜全勤天数：${fullDays}天`);
+        lines.push(`总完成：${doneTotal}/${possibleTotal}（${rate}%）｜全勤天数：${fullDays}天｜本周专注：${formatDurationShort(weeklyFocusMins)}`);
         lines.push('');
         lines.push('【各事项本周打卡统计】');
         state.tasks.forEach((task, idx) => {
@@ -1948,9 +2452,10 @@
             }))
             .sort((a, b) => a.time.localeCompare(b.time));
           const journal = (rec.journal || '').trim();
-          if (entries.length === 0 && !journal) return;
+          const dayFocusMins = (rec.focusSessions || []).reduce((acc, s) => acc + (Number(s.minutes) || 0), 0);
+          if (entries.length === 0 && !journal && dayFocusMins === 0) return;
           hasAny = true;
-          lines.push(`▸ ${formatMonthDay(d)}（周${WEEKDAY_NAMES[i]}） ${entries.length}/${taskCount}`);
+          lines.push(`▸ ${formatMonthDay(d)}（周${WEEKDAY_NAMES[i]}） ${entries.length}/${taskCount}${dayFocusMins > 0 ? ' · 专注' + formatDurationShort(dayFocusMins) : ''}`);
           entries.forEach(e => {
             lines.push(`  - [${e.time}] ${e.title}${e.note ? '（' + e.note + '）' : ''}`);
           });
@@ -2034,9 +2539,227 @@
         renderAll();
       }
 
+      // Render Focus View
+      function renderFocusSelect() {
+        const sel = document.getElementById('focusTaskSelect');
+        const options = state.tasks.map((t, i) => `<option value="${escapeHtml(t.id)}">${i + 1}. ${escapeHtml(t.title)}</option>`);
+        options.push('<option value="">自由专注（不绑定事项）</option>');
+        sel.innerHTML = options.join('');
+        const validIds = new Set(state.tasks.map(t => t.id));
+        if (timer.taskId && !validIds.has(timer.taskId)) {
+          timer.taskId = state.tasks[0]?.id || '';
+          saveTimerState();
+        }
+        sel.value = timer.taskId || '';
+        sel.disabled = timer.status !== 'idle';
+      }
+
+      function updateTimerDisplay() {
+        const elapsedMs = getTimerElapsedMs();
+        const targetMs = timer.targetMinutes * 60 * 1000;
+        const circumference = 2 * Math.PI * 98;
+        const arc = document.getElementById('focusRingArc');
+        const digits = document.getElementById('focusTimerDigits');
+        const pill = document.getElementById('focusStatusPill');
+        const navDot = document.getElementById('focusNavDot');
+        const startPauseBtn = document.getElementById('focusStartPauseBtn');
+        const finishBtn = document.getElementById('focusFinishEarlyBtn');
+
+        navDot.classList.toggle('active', timer.status === 'running');
+
+        if (timer.mode === 'countdown') {
+          const remainingMs = Math.max(0, targetMs - elapsedMs);
+          digits.textContent = formatClock(Math.ceil(remainingMs / 1000));
+          const progress = targetMs > 0 ? Math.min(1, elapsedMs / targetMs) : 0;
+          arc.style.strokeDashoffset = String(circumference * progress);
+          if (timer.status === 'running' && remainingMs <= 0) {
+            completeFocusSession(true);
+            return;
+          }
+        } else {
+          digits.textContent = formatClock(Math.floor(elapsedMs / 1000));
+          // Smooth 60-minute loop ring for stopwatch
+          const loopFrac = (elapsedMs % (60 * 60 * 1000)) / (60 * 60 * 1000);
+          arc.style.strokeDashoffset = String(circumference * (1 - loopFrac));
+        }
+
+        document.getElementById('focusTaskCaption').textContent = getFocusTaskTitle(timer.taskId);
+
+        if (timer.status === 'running') {
+          pill.textContent = timer.mode === 'countdown' ? '专注进行中…' : '正计时专注中…';
+          startPauseBtn.textContent = '暂停';
+        } else if (timer.status === 'paused') {
+          pill.textContent = '已暂停';
+          startPauseBtn.textContent = '继续专注';
+        } else {
+          pill.textContent = '准备就绪';
+          startPauseBtn.textContent = '开始专注';
+        }
+
+        finishBtn.disabled = elapsedMs < 10000; // at least 10 seconds to save
+        finishBtn.style.opacity = elapsedMs < 10000 ? '0.5' : '1';
+
+        // Mode & preset button states
+        document.getElementById('modeCountdownBtn').classList.toggle('active', timer.mode === 'countdown');
+        document.getElementById('modeStopwatchBtn').classList.toggle('active', timer.mode === 'stopwatch');
+        document.getElementById('focusPresetRow').style.display = timer.mode === 'countdown' ? 'flex' : 'none';
+        document.querySelectorAll('#focusPresetRow .preset-chip').forEach(chip => {
+          const mins = Number(chip.getAttribute('data-mins'));
+          chip.disabled = timer.status !== 'idle';
+          if (mins) {
+            chip.classList.toggle('active', timer.targetMinutes === mins);
+          } else {
+            const isStandard = [15, 25, 45, 60].includes(timer.targetMinutes);
+            chip.classList.toggle('active', !isStandard);
+            chip.textContent = !isStandard ? `${timer.targetMinutes}分钟` : '自定义';
+          }
+        });
+      }
+
+      function renderFocusView() {
+        renderFocusSelect();
+        updateTimerDisplay();
+
+        const todayKey = toDateKey(new Date());
+        const rec = getReadOnlyRecord(todayKey);
+        const sessions = rec.focusSessions || [];
+        const totalMins = sessions.reduce((acc, s) => acc + (Number(s.minutes) || 0), 0);
+        document.getElementById('todayFocusTotal').textContent = formatDurationShort(totalMins);
+        document.getElementById('todayFocusCount').textContent = `${sessions.length}次`;
+
+        const listCard = document.getElementById('todayFocusListCard');
+        if (sessions.length === 0) {
+          listCard.innerHTML = '<div class="empty-state">今天还没有专注记录，点击上方「开始专注」吧</div>';
+        } else {
+          listCard.innerHTML = `
+            <div class="focus-session-list">
+              ${sessions.slice().reverse().map(s => `
+                <div class="focus-session-item">
+                  <div class="focus-session-left">
+                    <div class="focus-session-title">${escapeHtml(s.taskTitle || getFocusTaskTitle(s.taskId))}</div>
+                    <div class="focus-session-time">${escapeHtml(s.startedAt || '--:--')} - ${escapeHtml(s.endedAt || '--:--')}${s.note ? ' · ' + escapeHtml(s.note) : ''}</div>
+                  </div>
+                  <span class="focus-session-dur">${formatDurationShort(s.minutes)}</span>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        }
+      }
+
+      function ensureTimerLoop() {
+        clearInterval(timerInterval);
+        if (timer.status === 'running') {
+          timerInterval = setInterval(updateTimerDisplay, 500);
+        }
+      }
+
+      function openFocusForTask(taskId) {
+        if (timer.status === 'idle') {
+          timer.taskId = taskId;
+          saveTimerState();
+        } else if (timer.taskId !== taskId) {
+          showToast('当前已有进行中的专注计时，已为你切到专注页');
+        }
+        switchTab('focus');
+      }
+
+      function completeFocusSession(isAutoComplete) {
+        const elapsedMs = getTimerElapsedMs();
+        const rawMins = isAutoComplete
+          ? timer.targetMinutes
+          : Math.max(1, Math.round(elapsedMs / 60000));
+        const now = formatNowTime();
+        const startedAt = timer.sessionStartTime || now.hhmm;
+        const taskId = timer.taskId || '';
+        const taskTitle = getFocusTaskTitle(taskId);
+
+        // Stop timer and reset to idle
+        clearInterval(timerInterval);
+        timerInterval = null;
+        timer.status = 'idle';
+        timer.startedAt = null;
+        timer.accumulatedMs = 0;
+        timer.sessionStartTime = null;
+        saveTimerState();
+
+        if (isAutoComplete) {
+          playFocusChime();
+          if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+        }
+
+        pendingFocusCompletion = {
+          dateKey: toDateKey(new Date()),
+          taskId,
+          taskTitle,
+          minutes: rawMins,
+          startedAt,
+          endedAt: now.hhmm
+        };
+
+        document.getElementById('focusFinishTitle').textContent = isAutoComplete ? '🎉 专注时间到！' : '完成本次专注';
+        document.getElementById('focusFinishSub').textContent = `${taskTitle} · 共专注 ${formatDurationShort(rawMins)}（${startedAt} - ${now.hhmm}）`;
+        document.getElementById('focusFinishNoteInput').value = '';
+
+        const todayRec = getReadOnlyRecord(pendingFocusCompletion.dateKey);
+        const canCheckIn = !!(taskId && state.tasks.some(t => t.id === taskId) && !todayRec.checks[taskId]?.done);
+        const saveAndCheckBtn = document.getElementById('focusSaveAndCheckBtn');
+        const saveOnlyBtn = document.getElementById('focusSaveOnlyBtn');
+        if (canCheckIn) {
+          saveAndCheckBtn.style.display = 'inline-flex';
+          saveOnlyBtn.className = 'btn-block';
+          saveOnlyBtn.textContent = '仅记录专注';
+        } else {
+          saveAndCheckBtn.style.display = 'none';
+          saveOnlyBtn.className = 'btn-block primary';
+          saveOnlyBtn.textContent = '保存专注记录';
+          document.getElementById('focusFinishActions').style.gridTemplateColumns = '1fr';
+        }
+        if (canCheckIn) {
+          document.getElementById('focusFinishActions').style.gridTemplateColumns = '1fr 1fr';
+        }
+
+        document.getElementById('focusFinishModal').classList.add('open');
+        renderAll();
+      }
+
+      function savePendingFocus(alsoCheckIn) {
+        if (!pendingFocusCompletion) return;
+        const p = pendingFocusCompletion;
+        const note = document.getElementById('focusFinishNoteInput').value.trim();
+        const rec = getDayRecord(p.dateKey);
+        rec.focusSessions.push({
+          id: 'fs_' + Date.now(),
+          taskId: p.taskId,
+          taskTitle: p.taskTitle,
+          minutes: p.minutes,
+          startedAt: p.startedAt,
+          endedAt: p.endedAt,
+          note
+        });
+
+        if (alsoCheckIn && p.taskId && !rec.checks[p.taskId]?.done) {
+          const now = formatNowTime();
+          rec.checks[p.taskId] = {
+            done: true,
+            completedAt: now.iso,
+            timeText: now.hhmm,
+            exactTime: now.hhmmss,
+            note: note || `专注 ${formatDurationShort(p.minutes)}`
+          };
+        }
+
+        saveState();
+        pendingFocusCompletion = null;
+        document.getElementById('focusFinishModal').classList.remove('open');
+        renderAll();
+        showToast(alsoCheckIn ? `已记录专注并完成「${p.taskTitle}」打卡` : `已保存 ${formatDurationShort(p.minutes)} 专注记录`);
+      }
+
       function renderAll() {
         applyTheme();
         renderTodayView();
+        renderFocusView();
         renderWeeklyView();
         renderSettingsView();
       }
@@ -2255,8 +2978,121 @@
         showToast('已清空全部打卡记录');
       });
 
+      // Focus Timer Events
+      document.getElementById('modeCountdownBtn').addEventListener('click', () => {
+        if (timer.status !== 'idle') {
+          showToast('请先重置计时器再切换模式');
+          return;
+        }
+        timer.mode = 'countdown';
+        saveTimerState();
+        renderFocusView();
+      });
+
+      document.getElementById('modeStopwatchBtn').addEventListener('click', () => {
+        if (timer.status !== 'idle') {
+          showToast('请先重置计时器再切换模式');
+          return;
+        }
+        timer.mode = 'stopwatch';
+        saveTimerState();
+        renderFocusView();
+      });
+
+      document.getElementById('focusTaskSelect').addEventListener('change', (e) => {
+        timer.taskId = e.target.value;
+        saveTimerState();
+        updateTimerDisplay();
+      });
+
+      document.querySelectorAll('#focusPresetRow .preset-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          if (timer.status !== 'idle') return;
+          const minsAttr = chip.getAttribute('data-mins');
+          if (minsAttr) {
+            timer.targetMinutes = Number(minsAttr);
+          } else {
+            const input = prompt('请输入专注倒计时分钟数（1 - 180）：', String(timer.targetMinutes));
+            const val = parseInt(input, 10);
+            if (!isNaN(val) && val >= 1 && val <= 180) {
+              timer.targetMinutes = val;
+            } else if (input !== null) {
+              showToast('请输入 1 到 180 之间的整数');
+              return;
+            }
+          }
+          saveTimerState();
+          updateTimerDisplay();
+        });
+      });
+
+      document.getElementById('focusStartPauseBtn').addEventListener('click', () => {
+        unlockAudio();
+        if (timer.status === 'idle') {
+          timer.status = 'running';
+          timer.startedAt = Date.now();
+          timer.accumulatedMs = 0;
+          timer.sessionStartTime = formatNowTime().hhmm;
+          saveTimerState();
+          ensureTimerLoop();
+          renderFocusView();
+          showToast(`开始专注：${getFocusTaskTitle(timer.taskId)}`);
+        } else if (timer.status === 'running') {
+          timer.accumulatedMs = getTimerElapsedMs();
+          timer.startedAt = null;
+          timer.status = 'paused';
+          clearInterval(timerInterval);
+          timerInterval = null;
+          saveTimerState();
+          renderFocusView();
+        } else if (timer.status === 'paused') {
+          timer.status = 'running';
+          timer.startedAt = Date.now();
+          saveTimerState();
+          ensureTimerLoop();
+          renderFocusView();
+        }
+      });
+
+      document.getElementById('focusResetBtn').addEventListener('click', () => {
+        if (timer.status === 'idle' && timer.accumulatedMs === 0) return;
+        if (getTimerElapsedMs() >= 60000 && !confirm('确定放弃当前这次专注计时并重置吗？')) return;
+        clearInterval(timerInterval);
+        timerInterval = null;
+        timer.status = 'idle';
+        timer.startedAt = null;
+        timer.accumulatedMs = 0;
+        timer.sessionStartTime = null;
+        saveTimerState();
+        renderFocusView();
+        showToast('计时器已重置');
+      });
+
+      document.getElementById('focusFinishEarlyBtn').addEventListener('click', () => {
+        if (getTimerElapsedMs() < 10000) {
+          showToast('专注满 10 秒后即可保存记录');
+          return;
+        }
+        completeFocusSession(false);
+      });
+
+      document.getElementById('focusSaveOnlyBtn').addEventListener('click', () => savePendingFocus(false));
+      document.getElementById('focusSaveAndCheckBtn').addEventListener('click', () => savePendingFocus(true));
+      document.getElementById('focusFinishModal').addEventListener('click', (e) => {
+        if (e.target.id === 'focusFinishModal') {
+          savePendingFocus(false);
+        }
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && timer.status === 'running') {
+          updateTimerDisplay();
+        }
+      });
+
       // Init
       renderAll();
+      ensureTimerLoop();
 
       // Offline cache support on HTTPS (for iPhone Add to Home Screen)
       if ('serviceWorker' in navigator && location.protocol === 'https:') {
